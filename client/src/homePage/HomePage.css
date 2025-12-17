@@ -9,31 +9,59 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 40px;
+  padding: 12px 32px;
   border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+/* Logo + menu sát nhau */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* GIẢM MẠNH khoảng cách */
 }
 
 .logo {
   height: 40px;
+  margin-right: 4px; /* sát hơn nữa nếu cần */
+  cursor: pointer;
 }
 
+/* Menu */
+.nav {
+  display: flex;
+  gap: 16px; /* khoảng cách giữa Trang chủ & Bài viết */
+}
+
+.nav-item {
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.nav-item.active {
+  color: #dd673c;
+  font-weight: 600;
+}
+
+/* Bên phải */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .icon {
   width: 22px;
   height: 22px;
-  cursor: pointer;
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  object-fit: cover;
 }
 
 :root {

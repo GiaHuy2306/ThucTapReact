@@ -14,6 +14,8 @@ import img2 from "../img/Image 2.png";
 import clock from "../img/clock.png";
 import book from "../img/book.png";
 import profiler from "../img/profile.png";
+import iconHome from "../img/home.png";
+import iconBook from "../img/book (1).png";
 
 export default function Dashboard() {
   const courses = [
@@ -55,7 +57,21 @@ export default function Dashboard() {
   return (
     <div className="home-container">
       <header className="header">
-        <img src={logo} alt="Logo" className="logo" />
+        <div className="header-left">
+          <img src={logo} alt="Logo" className="logo" />
+
+          <nav className="nav">
+            <span className="nav-item active">
+              {" "}
+              <img src={iconHome} /> Trang chủ
+            </span>
+            <span className="nav-item">
+              {" "}
+              <img src={iconBook} /> Bài viết
+            </span>
+          </nav>
+        </div>
+
         <div className="header-actions">
           <img src={searchIcon} alt="Search" className="icon" />
           <img src={notification} alt="Notification" className="icon" />
@@ -90,7 +106,7 @@ export default function Dashboard() {
           {courses.map((c) => (
             <div key={c.id} className="course-card">
               <div className="course-img-box">
-                <img src="{img2}" alt={c.title} className="course-img" />
+                <img src={img2} alt={c.title} className="course-img" />
                 <span className="course-level">Beginner</span>
               </div>
 
