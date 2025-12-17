@@ -1,41 +1,37 @@
-// import Dashboard from "./dashboard/Dashboard";
-// import HomePage from "./homePage/HomePage";
-import Article from "./article/Article";
-import { useMemo, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Overview from "./views/Overview";
 import Scores from "./views/Scores";
 import Attendance from "./views/Attendance";
 import Submission from "./views/Submission";
-
-type PageId = "overview" | "scores" | "attendance" | "submission";
+import Article from "./article/Article";
 
 function App() {
-  const [activePage, setActivePage] = useState<PageId>("overview");
-
-  const page = useMemo(() => {
-    switch (activePage) {
-      case "scores":
-        return <Scores />;
-      case "attendance":
-        return <Attendance />;
-      case "submission":
-        return <Submission />;
-      case "overview":
-      default:
-        return <Overview />;
-    }
-  }, [activePage]);
   return (
-    <div>
-      {/* <Dashboard /> */}
-      {/* <HomePage /> */}
-      {/* <Article /> */}
-      <div className="app">
-      <Sidebar activePage={activePage} onChangePage={setActivePage} />
-      <main className="main">{page}</main>
-    </div>
-    </div>);
+    <Routes>
+      <Route
+        path="/*"
+        element={
+          <div className="app">
+            <Sidebar />
+            <main className="main">
+              <Routes>
+                <Route index element={<Navigate to="overview" replace />} />
+                <Route path="overview" element={<Overview />} />
+                <Route path="scores" element={<Scores />} />
+                <Route path="attendance" element={<Attendance />} />
+                <Route path="submission" element={<Submission />} />
+              </Routes>
+            </main>
+          </div>
+        }
+      />
+
+      <Route path="/article" element={<Article />} />
+
+      <Route path="*" element={<Navigate to="/overview" replace />} />
+    </Routes>
+  );
 }
 
 export default App;

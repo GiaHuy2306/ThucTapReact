@@ -222,3 +222,12 @@
 .view-btn:hover:not(.active) {
   background: #f7f7f7;
 }
+
+.menu-item {
+  text-decoration: none;   
+  color: inherit;          
+}
+
+.menu-item:hover {
+  text-decoration: none;   
+}

@@ -61,7 +61,6 @@ function Submission() {
   const [form, setForm] = useState<FormState>({ subject: "", lesson: "", link: "" });
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
-  // ===== DELETE MODAL STATE =====
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
 
@@ -309,7 +308,6 @@ function Submission() {
         </div>
       </section>
 
-      {/* ========== MODAL NỘP / SỬA BÀI ========== */}
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal-card">
@@ -319,7 +317,6 @@ function Submission() {
             <div className="modal-divider" />
 
             <form onSubmit={handleSubmitAssignment}>
-              {/* Môn học */}
               <div className="modal-field">
                 <label className="modal-label">Môn học</label>
                 <div className="modal-input-wrapper">
@@ -340,7 +337,6 @@ function Submission() {
                 </div>
               </div>
 
-              {/* Bài học */}
               <div className="modal-field">
                 <label className="modal-label">Bài học</label>
                 <div className="modal-input-wrapper">
@@ -361,7 +357,6 @@ function Submission() {
                 </div>
               </div>
 
-              {/* Link Github */}
               <div className="modal-field">
                 <label className="modal-label">Link Github</label>
                 <div className="modal-input-wrapper modal-link-wrapper">
@@ -379,7 +374,6 @@ function Submission() {
                 </div>
               </div>
 
-              {/* BUTTONS */}
               <div className="modal-actions">
                 <button
                   type="button"
@@ -399,7 +393,6 @@ function Submission() {
         </div>
       )}
 
-      {/* ========== MODAL XÁC NHẬN XÓA ========== */}
       {isDeleteModalOpen && (
         <div className="modal-overlay" onClick={closeDeleteModal}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
