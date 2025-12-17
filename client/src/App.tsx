@@ -1,37 +1,47 @@
-import { Navigate, Route, Routes } from "react-router-dom";
-import Sidebar from "./components/Sidebar";
+import { BrowserRouter, Routes, Route} from "react-router-dom";
+
 import Overview from "./views/Overview";
 import Scores from "./views/Scores";
 import Attendance from "./views/Attendance";
 import Submission from "./views/Submission";
+
 import Article from "./article/Article";
 
-function App() {
+import ManagerStudent from "./admin/ManagerStudent/ManagerStudent";
+import ManagerTeacher from "./admin/ManagerTeacher/ManagerTeacher";
+import Dashboard from "./admin/DashboardStudent/DashboardManager";
+import StudentDetail from "./admin/ManagerStudent/StudentDetail";
+
+import { ToastContainer } from "react-toastify";
+
+export default function App() {
   return (
-    <Routes>
-      <Route
-        path="/*"
-        element={
-          <div className="app">
-            <Sidebar />
-            <main className="main">
-              <Routes>
-                <Route index element={<Navigate to="overview" replace />} />
-                <Route path="overview" element={<Overview />} />
-                <Route path="scores" element={<Scores />} />
-                <Route path="attendance" element={<Attendance />} />
-                <Route path="submission" element={<Submission />} />
-              </Routes>
-            </main>
-          </div>
-        }
+    <BrowserRouter>
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
       />
 
-      <Route path="/article" element={<Article />} />
+      <Routes>
+        {/* Layout có Sidebar */}
+        <Route path="/overview"element={<Overview/>}/>
+        <Route path="/scores"element={<Scores/>}/>
+        <Route path="/attendance"element={<Attendance/>}/>
+        <Route path="/submission"element={<Submission/>}/>
 
-      <Route path="*" element={<Navigate to="/overview" replace />} />
-    </Routes>
+        {/* Article */}
+        <Route path="/article" element={<Article />} />
+
+        {/* Admin */}
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/students" element={<ManagerStudent />} />
+        <Route path="/students/:id" element={<StudentDetail />} />
+        <Route path="/teachers" element={<ManagerTeacher />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;

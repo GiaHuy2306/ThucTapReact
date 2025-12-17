@@ -1,7 +1,7 @@
-import DonutChart from "../components/DonutChart";
+import DonutChart from "../components/training-manager/DonutChart";
 import progressImg from "../img/stat-progress.png";
 import retakeImg from "../img/stat-retake.png";
-import CourseDropdown from "../components/CourseDropdown";
+import CourseDropdown from "../components/training-manager/CoursePropDown";
 import "/src/views/css/Overview.css";
 
 

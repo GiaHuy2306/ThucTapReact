@@ -1,6 +1,5 @@
 // src/components/Sidebar.tsx
 import "/src/views/css/Sidebar.css";
-import { NavLink } from "react-router-dom";
 
 import LogoImg from "../img/Logo.png";
 
@@ -16,18 +15,25 @@ import dobIcon from "../img/calendar-2.png";
 import emailIcon from "../img/sms.png";
 import phoneIcon from "../img/call.png";
 
+type PageId = "overview" | "scores" | "attendance" | "submission";
+
 type MenuItem = {
-  to: string;
+  id: PageId;
   label: string;
   icon: string;
 };
 
-function Sidebar() {
+type SidebarProps = {
+  activePage: PageId;
+  onChangePage: (page: PageId) => void;
+};
+
+function Sidebar({ activePage, onChangePage }: SidebarProps) {
   const menuItems: MenuItem[] = [
-    { to: "/overview", label: "Tổng quan", icon: overviewIcon },
-    { to: "/scores", label: "Xem điểm", icon: scoresIcon },
-    { to: "/attendance", label: "Điểm danh", icon: attendanceIcon },
-    { to: "/submission", label: "Nộp bài", icon: submissionIcon },
+    { id: "overview", label: "Tổng quan", icon: overviewIcon },
+    { id: "scores", label: "Xem điểm", icon: scoresIcon },
+    { id: "attendance", label: "Điểm danh", icon: attendanceIcon },
+    { id: "submission", label: "Nộp bài", icon: submissionIcon },
   ];
 
   return (
@@ -39,14 +45,15 @@ function Sidebar() {
       {/* MENU */}
       <nav className="menu">
         {menuItems.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            className={({ isActive }) => `menu-item ${isActive ? "active" : ""}`}
+          <button
+            key={item.id}
+            className={`menu-item ${activePage === item.id ? "active" : ""}`}
+            onClick={() => onChangePage(item.id)}
+            type="button"
           >
             <img src={item.icon} alt="" className="menu-icon-img" />
             <span>{item.label}</span>
-          </NavLink>
+          </button>
         ))}
       </nav>
 
