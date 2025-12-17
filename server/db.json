@@ -1,0 +1,165 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "studentCode": "SV001",
+      "name": "Nguyễn Văn A",
+      "gender": "Nam",
+      "birthday": "2005-03-15",
+      "email": "a@gmail.com",
+      "address": "Hà Nội",
+      "classId": 1,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "studentCode": "SV002",
+      "name": "Trần Thị B",
+      "gender": "Nữ",
+      "birthday": "2005-06-10",
+      "email": "b@gmail.com",
+      "phone": "0902222222",
+      "address": "Hà Nội",
+      "classId": 1,
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "studentCode": "SV003",
+      "name": "Lê Văn C",
+      "gender": "Nam",
+      "birthday": "2004-09-22",
+      "email": "c@gmail.com",
+      "phone": "0903333333",
+      "address": "Hồ Chí Minh",
+      "classId": 2,
+      "status": "inactive"
+    },
+    {
+      "id": 4,
+      "studentCode": "SV004",
+      "name": "Huy Tuấn",
+      "birthday": "2025-12-10",
+      "classId": 1,
+      "gender": "",
+      "address": "Hà Nội",
+      "email": "huytuan@gmail.com",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "studentCode": "SV005",
+      "name": "ndakj",
+      "birthday": "2025-12-02",
+      "classId": 2,
+      "gender": "",
+      "address": "dạkda",
+      "email": "gdha@gmail.com",
+      "status": "active"
+    },
+    {
+      "studentCode": "SV006",
+      "name": "đậk",
+      "birthday": "2000-07-31",
+      "classId": 1,
+      "gender": "",
+      "address": "djahdb",
+      "email": "hasdkj@gmail.com",
+      "id": 6
+    }
+  ],
+  "teachers": [
+    {
+      "teacherCode": "GV001",
+      "name": "Phạm Văn D",
+      "gender": "Nam",
+      "birthday": "1985-02-20",
+      "email": "d@gmail.com",
+      "phone": "0911111109",
+      "address": "Hà Nội",
+      "subject": "Toán",
+      "status": "active",
+      "classIds": [
+        1,
+        2
+      ],
+      "id": 1
+    },
+    {
+      "id": 2,
+      "teacherCode": "GV002",
+      "name": "Nguyễn Thị E",
+      "gender": "Nữ",
+      "birthday": "1987-08-18",
+      "email": "e@gmail.com",
+      "phone": "0912222222",
+      "address": "Hồ Chí Minh",
+      "subject": "Văn",
+      "classIds": [
+        3
+      ],
+      "status": "active"
+    },
+    {
+      "teacherCode": "SV003",
+      "name": "dja",
+      "gender": "Nam",
+      "birthday": "1990-11-23",
+      "email": "dha@gmail.com",
+      "phone": "8173183781",
+      "address": "bdjhx",
+      "subject": "Văn",
+      "status": "active",
+      "classIds": [
+        2,
+        3
+      ],
+      "id": 3
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "10A1",
+      "grade": "10",
+      "homeroomTeacherId": 1,
+      "studentIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "teacherIds": [
+        1
+      ],
+      "subject": "Tự nhiên",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "10A2",
+      "grade": "10",
+      "homeroomTeacherId": 2,
+      "studentIds": [
+        5
+      ],
+      "teacherIds": [
+        1
+      ],
+      "subject": "Xã hội",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "11A1",
+      "grade": "11",
+      "homeroomTeacherId": 2,
+      "studentIds": [],
+      "teacherIds": [
+        2
+      ],
+      "subject": "Tự nhiên",
+      "status": "inactive"
+    }
+  ]
+}
