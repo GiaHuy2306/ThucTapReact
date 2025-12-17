@@ -66,6 +66,16 @@
       "address": "djahdb",
       "email": "hasdkj@gmail.com",
       "id": 6
+    },
+    {
+      "studentCode": "SV007",
+      "name": "Huy",
+      "birthday": "2000-11-23",
+      "classId": 1,
+      "gender": "",
+      "address": "dna",
+      "email": "nfja@gmail.com",
+      "id": 7
     }
   ],
   "teachers": [
