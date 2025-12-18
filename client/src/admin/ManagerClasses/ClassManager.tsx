@@ -2,8 +2,17 @@ import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../redux/hook";
 import { fetchClasses, deleteClass } from "../../redux/slices/classesSlice";
 import ClassModalForm from "../../components/classes/ClassModalForm";
+<<<<<<< HEAD
 import type { Class } from "../../redux/types/class";
 import { toast } from "react-toastify";
+=======
+import { toast } from "react-toastify";
+import SideBarManager from "../../components/layout/SideBarManager";
+import NavbarManagerClass from "../../components/classes/NavbarManagerClass";
+import HeaderManagerClass from "../../components/classes/HeaderManagerClass";
+import { ClassTable } from "../../components/classes/ClassTable";
+import type { Class } from "../../redux/types/class";
+>>>>>>> gia_huy
 
 export default function ClassManager() {
   const dispatch = useAppDispatch();
@@ -12,6 +21,10 @@ export default function ClassManager() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"add" | "edit">("add");
   const [selectedClass, setSelectedClass] = useState<Class | null>(null);
+<<<<<<< HEAD
+=======
+  const [deleteClassTarget, setDeleteClassTarget] = useState<Class | null>(null);
+>>>>>>> gia_huy
 
   useEffect(() => {
     dispatch(fetchClasses());
@@ -29,6 +42,7 @@ export default function ClassManager() {
     setOpen(true);
   };
 
+<<<<<<< HEAD
   const handleDelete = async (id: number) => {
     if (!confirm("Bạn có chắc muốn xoá lớp này?")) return;
     await dispatch(deleteClass(id));
@@ -90,6 +104,37 @@ export default function ClassManager() {
         classData={selectedClass}
         onClose={() => setOpen(false)}
       />
+=======
+  const handleDelete = (cls: Class) => {
+    setDeleteClassTarget(cls);
+  }
+
+  return (
+    <div className="flex min-h-screen bg-slate-50">
+      {/* SIDEBAR */}
+      <div className="w-64">
+        <SideBarManager />
+      </div>
+
+      {/* MAIN CONTENT */}
+      <div className="flex-1 flex flex-col p-4 gap-6">
+        {/* HEADER */}
+        <HeaderManagerClass onAdd={handleAdd} />
+
+        {/* NAVBAR */}
+        <NavbarManagerClass />
+
+        {/* CLASS TABLE */}
+        <ClassTable onEdit={handleEdit} onDelete={handleDelete}/>
+        {/* MODAL FORM */}
+        <ClassModalForm
+          open={open}
+          mode={mode}
+          classData={selectedClass}
+          onClose={() => setOpen(false)}
+        />
+      </div>
+>>>>>>> gia_huy
     </div>
   );
 }
