@@ -2,7 +2,7 @@ import SideBarManager from "../../components/layout/SideBarManager";
 import Card from "./Card";
 import HeaderDashboard from "./HeaderDashboard";
 
-export default function Dashboard() {
+export default function DashboardManager() {
   return (
     <div className="flex flex-row gap-6 min-h-screen bg-slate-50">
       <div className="w-64 shadow-slate-300">

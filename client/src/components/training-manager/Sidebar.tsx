@@ -1,19 +1,19 @@
 // src/components/Sidebar.tsx
-import "/src/views/css/Sidebar.css";
+import "../../views/css/Overview.css";
 
-import LogoImg from "../img/Logo.png";
+import LogoImg from "../../img/Logo.png";
 
 // icon menu
-import overviewIcon from "../img/status-up.png";
-import scoresIcon from "../img/graph.png";
-import attendanceIcon from "../img/calendar-tick.png";
-import submissionIcon from "../img/note.png";
-import logoutIcon from "../img/logout.png";
+import overviewIcon from "../../img/status-up.png";
+import scoresIcon from "../../img/graph.png";
+import attendanceIcon from "../../img/calendar-tick.png";
+import submissionIcon from "../../img/note.png";
+import logoutIcon from "../../img/logout.png";
 
 // icon thông tin cá nhân
-import dobIcon from "../img/calendar-2.png";
-import emailIcon from "../img/sms.png";
-import phoneIcon from "../img/call.png";
+import dobIcon from "../../img/calendar-2.png";
+import emailIcon from "../../img/sms.png";
+import phoneIcon from "../../img/call.png";
 
 type PageId = "overview" | "scores" | "attendance" | "submission";
 

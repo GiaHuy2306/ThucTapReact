@@ -16,7 +16,7 @@ const emptyForm: StudentForm = {
   name: "",
   birthday: "",
   classId: 0,
-  gender: "",
+  gender: "Nam",
   address: "",
   email: "",
 };
@@ -84,6 +84,10 @@ export default function StudentModalForm({
       newErrors.className = "Vui lòng chọn lớp";
     }
 
+    if (!form.gender) {
+      newErrors.gender = "Vui lòng chọn giới tính";
+    }
+
     if (!form.address.trim()) {
       newErrors.address = "Địa chỉ bắt buộc";
     }
@@ -124,87 +128,144 @@ export default function StudentModalForm({
     }
   };
 
+  const inputClass =
+    "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none";
+
+  const errorClass = "text-red-500 text-xs mt-1";
+
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-      <div className="bg-white w-[400px] p-6 rounded-lg">
-        <h2 className="text-xl font-semibold mb-4">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-white w-[700px] p-6 rounded-xl shadow-lg">
+        <h2 className="text-xl font-semibold mb-6">
           {mode === "add" ? "Thêm sinh viên" : "Sửa sinh viên"}
         </h2>
 
-        <input
-          value={form.studentCode}
-          onChange={(e) => setForm({ ...form, studentCode: e.target.value })}
-          placeholder="Mã sinh viên"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.studentCode && (
-          <p className="text-red-500 text-sm mb-2">{errors.studentCode}</p>
-        )}
+        {/* FORM 2 CỘT */}
+        <div className="grid grid-cols-2 gap-4">
+          {/* Mã SV */}
+          <div>
+            <input
+              value={form.studentCode}
+              onChange={(e) =>
+                setForm({ ...form, studentCode: e.target.value })
+              }
+              placeholder="Mã sinh viên"
+              className={inputClass}
+            />
+            {errors.studentCode && (
+              <p className={errorClass}>{errors.studentCode}</p>
+            )}
+          </div>
 
-        <input
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          placeholder="Tên sinh viên"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.name && (
-          <p className="text-red-500 text-sm mb-2">{errors.name}</p>
-        )}
+          {/* Tên */}
+          <div>
+            <input
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              placeholder="Tên sinh viên"
+              className={inputClass}
+            />
+            {errors.name && <p className={errorClass}>{errors.name}</p>}
+          </div>
 
-        <input
-          type="date"
-          value={form.birthday}
-          onChange={(e) => setForm({ ...form, birthday: e.target.value })}
-          className="w-full border p-2 mb-2"
-        />
-        {errors.birthday && (
-          <p className="text-red-500 text-sm mb-2">{errors.birthday}</p>
-        )}
+          {/* Ngày sinh */}
+          <div>
+            <input
+              type="date"
+              value={form.birthday}
+              onChange={(e) => setForm({ ...form, birthday: e.target.value })}
+              className={inputClass}
+            />
+            {errors.birthday && <p className={errorClass}>{errors.birthday}</p>}
+          </div>
 
-        <select
-          value={form.classId}
-          onChange={(e) =>
-            setForm({ ...form, classId: Number(e.target.value) })
-          }
-          className="w-full border p-2 mb-2"
-        >
-          <option value="">-- Chọn lớp --</option>
-          {classes.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+          {/* Lớp */}
+          <div>
+            <select
+              value={form.classId}
+              onChange={(e) =>
+                setForm({ ...form, classId: Number(e.target.value) })
+              }
+              className={inputClass}
+            >
+              <option value="">-- Chọn lớp --</option>
+              {classes.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            {errors.className && (
+              <p className={errorClass}>{errors.className}</p>
+            )}
+          </div>
 
-        {errors.className && (
-          <p className="text-red-500 text-sm mb-2">{errors.className}</p>
-        )}
+          {/* Địa chỉ */}
+          <div>
+            <input
+              value={form.address}
+              onChange={(e) => setForm({ ...form, address: e.target.value })}
+              placeholder="Địa chỉ"
+              className={inputClass}
+            />
+            {errors.address && <p className={errorClass}>{errors.address}</p>}
+          </div>
 
-        <input
-          value={form.address}
-          onChange={(e) => setForm({ ...form, address: e.target.value })}
-          placeholder="Địa chỉ"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.address && (
-          <p className="text-red-500 text-sm mb-2">{errors.address}</p>
-        )}
+          {/* Giới tính */}
+          <div>
+            <p className="text-sm font-medium mb-1">Giới tính</p>
 
-        <input
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          placeholder="Email"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.email && (
-          <p className="text-red-500 text-sm mb-3">{errors.email}</p>
-        )}
+            <div className="flex items-center gap-6 mt-2">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="gender"
+                  checked={form.gender === "Nam"}
+                  onChange={() => setForm({ ...form, gender: "Nam" })}
+                  className="accent-blue-600"
+                />
+                <span>Nam</span>
+              </label>
 
-        <div className="flex justify-end gap-3">
-          <button onClick={onClose}>Huỷ</button>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="gender"
+                  checked={form.gender === "Nữ"}
+                  onChange={() => setForm({ ...form, gender: "Nữ" })}
+                  className="accent-blue-600"
+                />
+                <span>Nữ</span>
+              </label>
+            </div>
+
+            {errors.gender && <p className={errorClass}>{errors.gender}</p>}
+          </div>
+
+          {/* Email */}
+          <div>
+            <input
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="Email"
+              className={inputClass}
+            />
+            {errors.email && <p className={errorClass}>{errors.email}</p>}
+          </div>
+        </div>
+
+        {/* ACTION */}
+        <div className="flex justify-end gap-3 mt-6">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-100"
+          >
+            Huỷ
+          </button>
+
           <button
             onClick={handleSubmit}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="px-5 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700"
           >
             {mode === "add" ? "Thêm" : "Cập nhật"}
           </button>

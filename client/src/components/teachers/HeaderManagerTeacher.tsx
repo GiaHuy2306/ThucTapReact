@@ -11,7 +11,7 @@ export default function HeaderManagerTeacher({onAdd}: Props) {
       </div>
 
       <div className="flex items-center gap-5">
-        <button onClick={onAdd} className="bg-blue-500 text-white px-4 py-1 rounded-md">Add Teacher</button>
+        <button onClick={onAdd} className="bg-orange-500 text-white px-4 py-1 rounded-md">Add Teacher</button>
       </div>
     </div>
   );

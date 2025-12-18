@@ -13,7 +13,7 @@ import dashboardIcon from "../../assets/icon/dashboard.png"
 
 export default function SideBarManager() {
   const menu = [
-    { icon: dashboardIcon, label: "Dashboard", path: "/"},
+    { icon: dashboardIcon, label: "Dashboard", path: "/dashboard-manager"},
     { icon: studentIcon, label: "Students", path: "/students" },
     { icon: teacherIcon, label: "Teachers", path: "/teachers" },
     { icon: courseIcon, label: "Course", path: "/courses" },

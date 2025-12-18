@@ -4,7 +4,7 @@ export interface Student {
   name: string;
   birthday: string;
   classId: number;
-  gender: string;
+  gender: "Nam" | "Nữ";
   address: string;
   email: string;
 }

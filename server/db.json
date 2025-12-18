@@ -12,30 +12,6 @@
       "status": "active"
     },
     {
-      "id": 2,
-      "studentCode": "SV002",
-      "name": "Trần Thị B",
-      "gender": "Nữ",
-      "birthday": "2005-06-10",
-      "email": "b@gmail.com",
-      "phone": "0902222222",
-      "address": "Hà Nội",
-      "classId": 1,
-      "status": "active"
-    },
-    {
-      "id": 3,
-      "studentCode": "SV003",
-      "name": "Lê Văn C",
-      "gender": "Nam",
-      "birthday": "2004-09-22",
-      "email": "c@gmail.com",
-      "phone": "0903333333",
-      "address": "Hồ Chí Minh",
-      "classId": 2,
-      "status": "inactive"
-    },
-    {
       "id": 4,
       "studentCode": "SV004",
       "name": "Huy Tuấn",
@@ -44,17 +20,6 @@
       "gender": "",
       "address": "Hà Nội",
       "email": "huytuan@gmail.com",
-      "status": "active"
-    },
-    {
-      "id": 5,
-      "studentCode": "SV005",
-      "name": "ndakj",
-      "birthday": "2025-12-02",
-      "classId": 2,
-      "gender": "",
-      "address": "dạkda",
-      "email": "gdha@gmail.com",
       "status": "active"
     },
     {
@@ -71,7 +36,7 @@
       "studentCode": "SV007",
       "name": "Huy",
       "birthday": "2000-11-23",
-      "classId": 1,
+      "classId": 3,
       "gender": "",
       "address": "dna",
       "email": "nfja@gmail.com",
@@ -111,18 +76,18 @@
       "status": "active"
     },
     {
-      "teacherCode": "SV003",
-      "name": "dja",
+      "teacherCode": "GV003",
+      "name": "jda",
       "gender": "Nam",
-      "birthday": "1990-11-23",
-      "email": "dha@gmail.com",
-      "phone": "8173183781",
-      "address": "bdjhx",
-      "subject": "Văn",
+      "birthday": "1990-02-21",
+      "email": "dhja@gmail.com",
+      "phone": "8948491891",
+      "address": "fhjsha",
+      "subject": "jfnjsca",
       "status": "active",
       "classIds": [
-        2,
-        3
+        3,
+        1
       ],
       "id": 3
     }
@@ -143,20 +108,6 @@
         1
       ],
       "subject": "Tự nhiên",
-      "status": "active"
-    },
-    {
-      "id": 2,
-      "name": "10A2",
-      "grade": "10",
-      "homeroomTeacherId": 2,
-      "studentIds": [
-        5
-      ],
-      "teacherIds": [
-        1
-      ],
-      "subject": "Xã hội",
       "status": "active"
     },
     {

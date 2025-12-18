@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from "../../redux/hook";
 import { toast } from "react-toastify";
 import type { Teacher, TeacherForm } from "../../redux/types/teacher";
 import { addTeacher, updateTeacher } from "../../redux/slices/teacherSlice";
+import { Input } from "../common/Input";
 
 type Props = {
   open: boolean;
@@ -141,154 +142,144 @@ export default function TeacherModalForm({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-      <div className="bg-white w-[400px] p-6 rounded-lg">
-        <h2 className="text-xl font-semibold mb-4">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-white w-[760px] max-h-[90vh] overflow-y-auto p-6 rounded-xl">
+        <h2 className="text-xl font-semibold mb-6">
           {mode === "add" ? "Thêm giảng viên" : "Sửa giảng viên"}
         </h2>
 
-        <input
-          value={form.teacherCode}
-          onChange={(e) => setForm({ ...form, teacherCode: e.target.value })}
-          placeholder="Mã giảng viên"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.teacherCode && (
-          <p className="text-red-500 text-sm mb-2">{errors.teacherCode}</p>
-        )}
+        {/* GRID 2 CỘT */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* ===== CỘT TRÁI ===== */}
+          <div className="space-y-3">
+            <Input
+              label="Mã giảng viên"
+              value={form.teacherCode}
+              onChange={(v) => setForm({ ...form, teacherCode: v })}
+              error={errors.teacherCode}
+              disabled={mode === "edit"}
+            />
 
-        <input
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          placeholder="Tên giảng viên"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.name && (
-          <p className="text-red-500 text-sm mb-2">{errors.name}</p>
-        )}
+            <Input
+              label="Tên giảng viên"
+              value={form.name}
+              onChange={(v) => setForm({ ...form, name: v })}
+              error={errors.name}
+            />
 
-        <input
-          type="date"
-          value={form.birthday}
-          onChange={(e) => setForm({ ...form, birthday: e.target.value })}
-          className="w-full border p-2 mb-2"
-        />
-        {errors.birthday && (
-          <p className="text-red-500 text-sm mb-2">{errors.birthday}</p>
-        )}
+            <Input
+              type="date"
+              label="Ngày sinh"
+              value={form.birthday}
+              onChange={(v) => setForm({ ...form, birthday: v })}
+              error={errors.birthday}
+            />
 
-        <div className="mb-3">
-          <p className="font-medium mb-1">Lớp giảng dạy</p>
+            {/* Giới tính */}
+            <div>
+              <p className="font-medium mb-1">Giới tính</p>
+              <div className="flex gap-4">
+                {["Nam", "Nữ"].map((g) => (
+                  <label key={g} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      checked={form.gender === g}
+                      onChange={() =>
+                        setForm({ ...form, gender: g as "Nam" | "Nữ" })
+                      }
+                    />
+                    {g}
+                  </label>
+                ))}
+              </div>
+            </div>
 
-          {classes.map((c) => (
-            <label key={c.id} className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={form.classIds.includes(c.id)}
-                onChange={(e) => {
-                  const checked = e.target.checked;
-
+            {/* Trạng thái */}
+            <div>
+              <p className="font-medium mb-1">Trạng thái</p>
+              <select
+                value={form.status}
+                onChange={(e) =>
                   setForm({
                     ...form,
-                    classIds: checked
-                      ? [...form.classIds, c.id]
-                      : form.classIds.filter((id) => id !== c.id),
-                  });
-                }}
-              />
-              {c.name}
-            </label>
-          ))}
-        </div>
-        {errors.classes && (
-          <p className="text-red-500 text-sm mb-2">{errors.classes}</p>
-        )}
+                    status: e.target.value as "active" | "inactive",
+                  })
+                }
+                className="input"
+              >
+                <option value="active">Đang giảng dạy</option>
+                <option value="inactive">Ngừng giảng dạy</option>
+              </select>
+            </div>
+          </div>
 
-        <input
-          value={form.address}
-          onChange={(e) => setForm({ ...form, address: e.target.value })}
-          placeholder="Địa chỉ"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.address && (
-          <p className="text-red-500 text-sm mb-2">{errors.address}</p>
-        )}
+          {/* ===== CỘT PHẢI ===== */}
+          <div className="space-y-3">
+            <Input
+              label="Email"
+              value={form.email}
+              onChange={(v) => setForm({ ...form, email: v })}
+              error={errors.email}
+            />
 
-        <input
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          placeholder="Email"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.email && (
-          <p className="text-red-500 text-sm mb-3">{errors.email}</p>
-        )}
+            <Input
+              label="Số điện thoại"
+              value={form.phone}
+              onChange={(v) => setForm({ ...form, phone: v })}
+              error={errors.phone}
+            />
 
-        <input
-          value={form.phone}
-          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-          placeholder="Số điện thoại"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.phone && (
-          <p className="text-red-500 text-sm mb-2">{errors.phone}</p>
-        )}
+            <Input
+              label="Địa chỉ"
+              value={form.address}
+              onChange={(v) => setForm({ ...form, address: v })}
+              error={errors.address}
+            />
 
-        <input
-          value={form.subject}
-          onChange={(e) => setForm({ ...form, subject: e.target.value })}
-          placeholder="Môn giảng dạy"
-          className="w-full border p-2 mb-2"
-        />
-        {errors.subject && (
-          <p className="text-red-500 text-sm mb-2">{errors.subject}</p>
-        )}
+            <Input
+              label="Môn giảng dạy"
+              value={form.subject}
+              onChange={(v) => setForm({ ...form, subject: v })}
+              error={errors.subject}
+            />
 
-        <div className="mb-3">
-          <p className="font-medium mb-1">Trạng thái</p>
-
-          <select
-            value={form.status}
-            onChange={(e) =>
-              setForm({
-                ...form,
-                status: e.target.value as "active" | "inactive",
-              })
-            }
-            className="w-full border p-2"
-          >
-            <option value="active">Đang giảng dạy</option>
-            <option value="inactive">Ngừng giảng dạy</option>
-          </select>
+            {/* Lớp giảng dạy */}
+            <div>
+              <p className="font-medium mb-1">Lớp giảng dạy</p>
+              <div className="max-h-40 overflow-y-auto border rounded p-2 space-y-1">
+                {classes.map((c) => (
+                  <label key={c.id} className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={form.classIds.includes(c.id)}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          classIds: e.target.checked
+                            ? [...form.classIds, c.id]
+                            : form.classIds.filter((id) => id !== c.id),
+                        })
+                      }
+                    />
+                    {c.name}
+                  </label>
+                ))}
+              </div>
+              {errors.classIds && (
+                <p className="text-red-500 text-sm mt-1">{errors.classIds}</p>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="mb-3">
-          <p className="font-medium mb-1">Giới tính</p>
-
-          <label className="mr-4">
-            <input
-              type="radio"
-              checked={form.gender === "Nam"}
-              onChange={() => setForm({ ...form, gender: "Nam" })}
-            />{" "}
-            Nam
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              checked={form.gender === "Nữ"}
-              onChange={() => setForm({ ...form, gender: "Nữ" })}
-            />{" "}
-            Nữ
-          </label>
-        </div>
-
-        <div className="flex justify-end gap-3">
-          <button onClick={onClose}>Huỷ</button>
+        {/* ACTION */}
+        <div className="flex justify-end gap-3 mt-6">
+          <button onClick={onClose} className="px-4 py-2 border rounded">
+            Huỷ
+          </button>
           <button
             onClick={handleSubmit}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="bg-blue-500 text-white px-5 py-2 rounded"
           >
             {mode === "add" ? "Thêm" : "Cập nhật"}
           </button>
