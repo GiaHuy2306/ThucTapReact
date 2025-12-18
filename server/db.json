@@ -17,14 +17,5 @@
       "id": 1
     }
   ],
-  "classes": [
-    {
-      "classCode": "dhajk",
-      "name": "dnhjand",
-      "studentIds": [],
-      "teacherIds": [],
-      "status": "active",
-      "id": 1
-    }
-  ]
+  "classes": []
 }

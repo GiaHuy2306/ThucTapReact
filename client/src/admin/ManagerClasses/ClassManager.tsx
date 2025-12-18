@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch } from "../../redux/hook";
-import { fetchClasses } from "../../redux/slices/classesSlice";
+import { deleteClass, fetchClasses } from "../../redux/slices/classesSlice";
 import ClassModalForm from "../../components/classes/ClassModalForm";
 import type { Class } from "../../redux/types/class";
 // import { toast } from "react-toastify";
@@ -8,6 +8,7 @@ import SideBarManager from "../../components/layout/SideBarManager";
 import HeaderManagerClass from "../../components/classes/HeaderManagerClass";
 import NavbarManagerStudent from "../../components/classes/NavbarManagerClass";
 import { ClassTable } from "../../components/classes/ClassTable";
+import ConfirmModal from "../../components/common/ModalConfirm";
 
 export default function ClassManager() {
   const dispatch = useAppDispatch();
@@ -40,6 +41,18 @@ export default function ClassManager() {
     setDeleteClassTarget(clas);
   };
 
+  const handleConfirmDelete = () => {
+    if (!deleteClassTarget) return;
+
+    dispatch(deleteClass(deleteClassTarget.id));
+    setDeleteClassTarget(null);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setDeleteClassTarget(null);
+  };
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       {/* SIDEBAR */}
@@ -50,12 +63,12 @@ export default function ClassManager() {
       {/* MAIN CONTENT */}
       <div className="flex-1 flex flex-col p-4 gap-6">
         {/* HEADER */}
-        <HeaderManagerClass onAdd={handleAdd}/>
+        <HeaderManagerClass onAdd={handleAdd} />
 
         {/* NAVBAR */}
-        <NavbarManagerStudent/>
+        <NavbarManagerStudent />
         {/* TABLE */}
-        <ClassTable onDelete={handleDelete} onEdit={handleEdit}/>
+        <ClassTable onDelete={handleDelete} onEdit={handleEdit} />
         {/* MODAL */}
       </div>
 
@@ -63,7 +76,15 @@ export default function ClassManager() {
         open={open}
         mode={mode}
         classData={selectedClass}
-        onClose={() => setOpen(false)}
+        onClose={() => handleClose}
+      />
+
+      <ConfirmModal
+        open={!!deleteClassTarget}
+        title="Xóa lớp học"
+        description={`Bạn có chắc chắn muốn xóa lớp "${deleteClassTarget?.name}"?`}
+        onCancel={() => setDeleteClassTarget(null)}
+        onConfirm={handleConfirmDelete}
       />
     </div>
   );
