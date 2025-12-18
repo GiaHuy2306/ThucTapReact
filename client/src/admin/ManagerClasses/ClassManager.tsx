@@ -16,7 +16,9 @@ export default function ClassManager() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"add" | "edit">("add");
   const [selectedClass, setSelectedClass] = useState<Class | null>(null);
-  const [deleteClassTarget, setDeleteClassTarget] = useState<Class | null>(null);
+  const [deleteClassTarget, setDeleteClassTarget] = useState<Class | null>(
+    null
+  );
 
   useEffect(() => {
     dispatch(fetchClasses());
@@ -36,7 +38,7 @@ export default function ClassManager() {
 
   const handleDelete = (cls: Class) => {
     setDeleteClassTarget(cls);
-  }
+  };
 
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -54,7 +56,7 @@ export default function ClassManager() {
         <NavbarManagerClass />
 
         {/* CLASS TABLE */}
-        <ClassTable onEdit={handleEdit} onDelete={handleDelete}/>
+        <ClassTable onEdit={handleEdit} onDelete={handleDelete} />
         {/* MODAL FORM */}
         <ClassModalForm
           open={open}

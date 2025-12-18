@@ -1,75 +1,5 @@
 {
   "students": [
-    {
-      "studentCode": "SV001",
-      "name": "dnja",
-      "birthday": "2000-12-23",
-      "classId": 1,
-<<<<<<< Updated upstream
-      "status": "active"
-    },
-    {
-      "id": 2,
-      "studentCode": "SV002",
-      "name": "Trần Thị B",
-      "gender": "Nữ",
-      "birthday": "2005-06-10",
-      "email": "b@gmail.com",
-      "phone": "0902222222",
-      "address": "Hà Nội",
-      "classId": 1,
-      "status": "active"
-    },
-    {
-      "id": 3,
-      "studentCode": "SV003",
-      "name": "Lê Văn C",
-      "gender": "Nam",
-      "birthday": "2004-09-22",
-      "email": "c@gmail.com",
-      "phone": "0903333333",
-      "address": "Hồ Chí Minh",
-      "classId": 2,
-      "status": "inactive"
-    },
-    {
-      "id": 4,
-      "studentCode": "SV004",
-      "name": "Huy Tuấn",
-      "birthday": "2025-12-10",
-      "classId": 1,
-      "gender": "",
-      "address": "Hà Nội",
-      "email": "huytuan@gmail.com",
-      "status": "active"
-    },
-    {
-      "id": 5,
-      "studentCode": "SV005",
-      "name": "ndakj",
-      "birthday": "2025-12-02",
-      "classId": 2,
-      "gender": "",
-      "address": "dạkda",
-      "email": "gdha@gmail.com",
-      "status": "active"
-    },
-    {
-      "studentCode": "SV006",
-      "name": "đậk",
-      "birthday": "2000-07-31",
-      "classId": 1,
-      "gender": "",
-      "address": "djahdb",
-      "email": "hasdkj@gmail.com",
-      "id": 6
-=======
-      "gender": "Nữ",
-      "address": "hdajda",
-      "email": "dna@gmail.com",
-      "id": 1
->>>>>>> Stashed changes
-    }
   ],
   "teachers": [
     {
@@ -122,7 +52,6 @@
   ],
   "classes": [
     {
-<<<<<<< Updated upstream
       "id": 1,
       "name": "10A1",
       "grade": "10",
@@ -155,17 +84,12 @@
     },
     {
       "id": 3,
+      "classCode": "CL001",
       "name": "11A1",
       "grade": "11",
-      "homeroomTeacherId": 2,
-=======
-      "classCode": "CL001",
-      "name": "C++",
->>>>>>> Stashed changes
       "studentIds": [],
       "teacherIds": [],
-      "status": "inactive",
-      "id": 1
+      "status": "inactive"    
     }
   ]
 }
