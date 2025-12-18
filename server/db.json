@@ -1,14 +1,11 @@
 {
   "students": [
     {
-      "id": 1,
       "studentCode": "SV001",
-      "name": "Nguyễn Văn A",
-      "gender": "Nam",
-      "birthday": "2005-03-15",
-      "email": "a@gmail.com",
-      "address": "Hà Nội",
+      "name": "dnja",
+      "birthday": "2000-12-23",
       "classId": 1,
+<<<<<<< Updated upstream
       "status": "active"
     },
     {
@@ -66,6 +63,12 @@
       "address": "djahdb",
       "email": "hasdkj@gmail.com",
       "id": 6
+=======
+      "gender": "Nữ",
+      "address": "hdajda",
+      "email": "dna@gmail.com",
+      "id": 1
+>>>>>>> Stashed changes
     }
   ],
   "teachers": [
@@ -119,6 +122,7 @@
   ],
   "classes": [
     {
+<<<<<<< Updated upstream
       "id": 1,
       "name": "10A1",
       "grade": "10",
@@ -154,12 +158,14 @@
       "name": "11A1",
       "grade": "11",
       "homeroomTeacherId": 2,
+=======
+      "classCode": "CL001",
+      "name": "C++",
+>>>>>>> Stashed changes
       "studentIds": [],
-      "teacherIds": [
-        2
-      ],
-      "subject": "Tự nhiên",
-      "status": "inactive"
+      "teacherIds": [],
+      "status": "inactive",
+      "id": 1
     }
   ]
 }
