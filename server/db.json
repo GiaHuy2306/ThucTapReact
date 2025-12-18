@@ -1,95 +1,30 @@
 {
-  "students": [
-  ],
+  "students": [],
   "teachers": [
     {
-      "teacherCode": "GV001",
-      "name": "Phạm Văn D",
+      "teacherCode": "jidada",
+      "name": "ndjanda",
       "gender": "Nam",
-      "birthday": "1985-02-20",
-      "email": "d@gmail.com",
-      "phone": "0911111109",
-      "address": "Hà Nội",
-      "subject": "Toán",
+      "birthday": "1311-04-07",
+      "email": "hdA@gmail.com",
+      "phone": "731184131",
+      "address": "fhabad",
+      "subject": "hdjadaj",
       "status": "active",
       "classIds": [
-        1,
-        2
+        1
       ],
       "id": 1
-    },
-    {
-      "id": 2,
-      "teacherCode": "GV002",
-      "name": "Nguyễn Thị E",
-      "gender": "Nữ",
-      "birthday": "1987-08-18",
-      "email": "e@gmail.com",
-      "phone": "0912222222",
-      "address": "Hồ Chí Minh",
-      "subject": "Văn",
-      "classIds": [
-        3
-      ],
-      "status": "active"
-    },
-    {
-      "teacherCode": "SV003",
-      "name": "dja",
-      "gender": "Nam",
-      "birthday": "1990-11-23",
-      "email": "dha@gmail.com",
-      "phone": "8173183781",
-      "address": "bdjhx",
-      "subject": "Văn",
-      "status": "active",
-      "classIds": [
-        2,
-        3
-      ],
-      "id": 3
     }
   ],
   "classes": [
     {
-      "id": 1,
-      "name": "10A1",
-      "grade": "10",
-      "homeroomTeacherId": 1,
-      "studentIds": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "teacherIds": [
-        1
-      ],
-      "subject": "Tự nhiên",
-      "status": "active"
-    },
-    {
-      "id": 2,
-      "name": "10A2",
-      "grade": "10",
-      "homeroomTeacherId": 2,
-      "studentIds": [
-        5
-      ],
-      "teacherIds": [
-        1
-      ],
-      "subject": "Xã hội",
-      "status": "active"
-    },
-    {
-      "id": 3,
-      "classCode": "CL001",
-      "name": "11A1",
-      "grade": "11",
+      "classCode": "dhajk",
+      "name": "dnhjand",
       "studentIds": [],
       "teacherIds": [],
-      "status": "inactive"    
+      "status": "active",
+      "id": 1
     }
   ]
 }
